@@ -1,0 +1,116 @@
+:root {
+  /* Core Dark Surfaces — iOS 26 / Apple Settings / Subtle Liquid Glass */
+  --bg-primary: #050507;
+  --bg-canvas: #0b0b0f;
+  --bg-surface: #141419;
+  --bg-elevated: #1c1c22;
+  --bg-control: #24242c;
+  --bg-control-hover: #2c2c36;
+  --bg-input: #101015;
+
+  /* Liquid Glass Composition */
+  --glass-bg: rgba(20, 20, 25, 0.74);
+  --glass-elevated: rgba(28, 28, 34, 0.86);
+  --glass-blur: blur(22px) saturate(140%);
+
+  /* Hairline Borders */
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
+    'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --text-primary: #f5f5f7;
+  --text-secondary: #9a9ca6;
+  --text-tertiary: #636570;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.75rem;
+
+  /* User-Selectable Accent (Default: Silver) */
+  --accent: #c7c9d1;
+  --accent-soft: rgba(199, 201, 209, 0.13);
+  --accent-border: rgba(199, 201, 209, 0.28);
+  --accent-ink: #070709;
+
+  /* Semantic Status */
+  --status-ok: #34c759;
+  --status-ok-bg: rgba(52, 199, 89, 0.13);
+  --status-ok-border: rgba(52, 199, 89, 0.28);
+
+  --status-planned: #8e8e93;
+  --status-planned-bg: rgba(142, 142, 147, 0.14);
+  --status-planned-border: rgba(142, 142, 147, 0.26);
+
+  --status-attention: #ff9f0a;
+  --status-attention-bg: rgba(255, 159, 10, 0.13);
+  --status-attention-border: rgba(255, 159, 10, 0.28);
+
+  --status-danger: #ff453a;
+  --status-danger-bg: rgba(255, 69, 58, 0.14);
+  --status-danger-border: rgba(255, 69, 58, 0.3);
+
+  /* Radii */
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Layout & Safe Areas */
+  --shell-max-width: 480px;
+  --tap-min: 44px;
+  --tabbar-height: 64px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Motion */
+  --ease-ios: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 240ms;
+
+  /* Stage Dimness Scrim (default: standard) */
+  --dim-scrim: transparent;
+}
+
+html[data-accent='silver'] {
+  --accent: #c7c9d1;
+  --accent-soft: rgba(199, 201, 209, 0.13);
+  --accent-border: rgba(199, 201, 209, 0.28);
+  --accent-ink: #070709;
+}
+
+html[data-accent='violet'] {
+  --accent: #8b7fe8;
+  --accent-soft: rgba(139, 127, 232, 0.16);
+  --accent-border: rgba(139, 127, 232, 0.34);
+  --accent-ink: #f5f5f7;
+}
+
+html[data-surface='solid'] {
+  --glass-bg: #141419;
+  --glass-elevated: #1c1c22;
+  --glass-blur: none;
+}
+
+html[data-dimness='standard'] {
+  --dim-scrim: transparent;
+}
+
+html[data-dimness='low-light'] {
+  --dim-scrim: rgba(0, 0, 0, 0.18);
+}
+
+html[data-dimness='ultra-dim'] {
+  --dim-scrim: rgba(0, 0, 0, 0.36);
+}

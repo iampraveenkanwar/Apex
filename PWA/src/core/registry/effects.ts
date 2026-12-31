@@ -1,0 +1,708 @@
+import type { EffectDefinition, EffectModule } from './types';
+
+export const EFFECT_DEFINITIONS: readonly EffectDefinition[] = [
+  {
+    id: 'cipher-calc',
+    moduleNumber: '01',
+    name: 'Cipher Calc',
+    category: 'calculator-magic',
+    classification: 'local',
+    targetPhase: 'phase-2',
+    implementationStatus: 'live',
+    capabilityRequirement: 'phase-1-local',
+    shortDescription:
+      'A classic toxic-style calculator keypad supporting covert target-number forcing after natural spectator arithmetic.',
+    performerInstructions: [
+      'Pre-configure your target force value and preferred covert arming sequence in Config below.',
+      'In Performer Mode, tap Go Live to hand the realistic iOS calculator to the spectator.',
+      'Trigger the covert arm gesture (e.g. double-tap AC at 0) so the next "=" reveals your forced target.',
+    ],
+    iconName: 'calculator',
+    configSchema: [
+      {
+        key: 'targetNumber',
+        label: 'Force Target Number',
+        type: 'number',
+        description: 'Final value revealed when the covert sequence completes.',
+        min: 0,
+        max: 99999999,
+      },
+      {
+        key: 'armTrigger',
+        label: 'Covert Arm Trigger',
+        type: 'select',
+        options: [
+          { label: 'Double-tap AC', value: 'double-ac' },
+          { label: 'Long-press %', value: 'hold-percent' },
+          { label: 'Corner Tap (Top-Right)', value: 'corner-tr' },
+        ],
+      },
+      {
+        key: 'lockDecimals',
+        label: 'Round Output to Integer',
+        type: 'toggle',
+      },
+    ],
+    defaultConfig: {
+      targetNumber: 1089,
+      armTrigger: 'double-ac',
+      lockDecimals: true,
+    },
+    tags: ['calculator', 'toxic', 'force', 'number', 'module-01'],
+  },
+  {
+    id: 'phantom-notes',
+    moduleNumber: '02',
+    name: 'Phantom Notes',
+    category: 'notes-magic',
+    classification: 'local',
+    targetPhase: 'phase-2',
+    implementationStatus: 'live',
+    capabilityRequirement: 'phase-1-local',
+    shortDescription:
+      'Minimalist Apple-style note sheet with pre-staged prediction lines, saved presets, and discreet reveal presentations.',
+    performerInstructions: [
+      'Set your note title, decoy text, secret prediction, and reveal presentation (Covert Swap, Typing, or Instant).',
+      'In Spectator Mode, hold the note body (0.65s) or double-tap the title to trigger the revelation.',
+      'Hold the top-left corner for 1 second to return from Spectator Mode to Performer Mode.',
+    ],
+    iconName: 'notes',
+    configSchema: [
+      {
+        key: 'noteTitle',
+        label: 'Note Title',
+        type: 'text',
+        maxLength: 60,
+      },
+      {
+        key: 'predictionText',
+        label: 'Hidden Prediction Line',
+        type: 'text',
+        maxLength: 140,
+      },
+      {
+        key: 'decoyText',
+        label: 'Decoy Note Body',
+        type: 'text',
+        maxLength: 400,
+      },
+      {
+        key: 'revealPresentation',
+        label: 'Reveal Presentation',
+        type: 'select',
+        options: [
+          { label: 'Covert Swap', value: 'covert-swap' },
+          { label: 'Simulated Typing', value: 'typing-reveal' },
+          { label: 'Instant Reveal', value: 'instant-reveal' },
+        ],
+      },
+      {
+        key: 'showTimestamp',
+        label: 'Display Note Timestamp Header',
+        type: 'toggle',
+      },
+    ],
+    defaultConfig: {
+      noteTitle: 'Show Shopping List',
+      predictionText: 'You will think of the Seven of Diamonds.',
+      decoyText: '• Espresso beans\n• Sparkle water\n• Black sharpie\n• AA batteries',
+      revealPresentation: 'covert-swap',
+      showTimestamp: true,
+    },
+    tags: ['notes', 'prediction', 'text', 'reveal', 'module-02'],
+  },
+  {
+    id: 'biometric-reveal',
+    moduleNumber: '03',
+    name: 'Biometric Reveal',
+    category: 'face-unlock-illusions',
+    classification: 'local',
+    targetPhase: 'phase-3',
+    implementationStatus: 'live',
+    capabilityRequirement: 'phase-1-local',
+    shortDescription:
+      'Viewport-contained Face ID style scan animation that resolves into a staged thought-of card or word reveal inside the PWA.',
+    performerInstructions: [
+      'Strictly contained within the Safari/PWA viewport—does not access or bypass iOS Secure Enclave or system Face ID.',
+      'Configure whether the staged scan succeeds for the spectator or requires a covert performer gesture.',
+      'Interactive scan presentation ships in Phase 3.',
+    ],
+    iconName: 'face-id',
+    configSchema: [
+      {
+        key: 'scanDurationMs',
+        label: 'Simulated Scan Duration (ms)',
+        type: 'number',
+        min: 600,
+        max: 4000,
+      },
+      {
+        key: 'failurePrompt',
+        label: 'Initial Mismatch Label',
+        type: 'text',
+        maxLength: 48,
+      },
+      {
+        key: 'revealOnSecondAttempt',
+        label: 'Resolve Reveal on Second Scan',
+        type: 'toggle',
+      },
+    ],
+    defaultConfig: {
+      scanDurationMs: 1400,
+      failurePrompt: 'Face Not Recognized',
+      revealOnSecondAttempt: true,
+    },
+    tags: ['face unlock', 'biometric', 'viewport', 'illusion', 'module-03'],
+  },
+  {
+    id: 'mirage-browser',
+    moduleNumber: '04',
+    name: 'Mirage Browser',
+    category: 'browser-magic',
+    classification: 'local',
+    targetPhase: 'phase-3',
+    implementationStatus: 'live',
+    capabilityRequirement: 'phase-1-local',
+    shortDescription:
+      'Self-contained in-app browser frame that steers spectator searches toward a pre-configured outcome page.',
+    performerInstructions: [
+      'Define the decoy search query and staged result headline below.',
+      'Runs exclusively inside an in-app presentation view without modifying Safari system history.',
+      'Full interactive search surface activates in Phase 3.',
+    ],
+    iconName: 'globe',
+    configSchema: [
+      {
+        key: 'stagedDomain',
+        label: 'Display Domain Label',
+        type: 'text',
+        maxLength: 60,
+      },
+      {
+        key: 'stagedHeadline',
+        label: 'Forced Result Headline',
+        type: 'text',
+        maxLength: 100,
+      },
+      {
+        key: 'autoCompleteMode',
+        label: 'Suggestion Routing',
+        type: 'select',
+        options: [
+          { label: 'Instant Replace', value: 'instant' },
+          { label: 'Delayed Swap (2s)', value: 'delayed' },
+        ],
+      },
+    ],
+    defaultConfig: {
+      stagedDomain: 'encyclopedia.local',
+      stagedHeadline: 'The Eiffel Tower — Paris, France',
+      autoCompleteMode: 'delayed',
+    },
+    tags: ['browser', 'search', 'web', 'force', 'module-04'],
+  },
+  {
+    id: 'chronos-prediction',
+    moduleNumber: '05',
+    name: 'Chronos Prediction',
+    category: 'prediction-effects',
+    classification: 'local',
+    targetPhase: 'phase-2',
+    implementationStatus: 'shell-preview',
+    capabilityRequirement: 'phase-1-local',
+    shortDescription:
+      'Timestamped prediction lock card showing an unalterable pre-show commitment with discreet reveal confirmation.',
+    performerInstructions: [
+      'Commit your prediction phrase and time-offset rules prior to the performance.',
+      'Phase 1 lets you inspect and rehearse your pre-show commitment parameters.',
+      'Live lock-card animation and covert reveal input arrive in Phase 2.',
+    ],
+    iconName: 'clock',
+    configSchema: [
+      {
+        key: 'envelopeLabel',
+        label: 'Prediction Label',
+        type: 'text',
+        maxLength: 60,
+      },
+      {
+        key: 'committedOutcome',
+        label: 'Committed Outcome',
+        type: 'text',
+        maxLength: 120,
+      },
+      {
+        key: 'includeSeconds',
+        label: 'Show Seconds in Timestamp',
+        type: 'toggle',
+      },
+    ],
+    defaultConfig: {
+      envelopeLabel: 'Sealed Prediction #05',
+      committedOutcome: '14:25 — Blue Bicycle Deck',
+      includeSeconds: false,
+    },
+    tags: ['prediction', 'time', 'chronos', 'envelope', 'module-05'],
+  },
+  {
+    id: 'apex-number-matrix',
+    moduleNumber: '06',
+    name: 'Apex Number Matrix',
+    category: 'number-forces',
+    classification: 'local',
+    targetPhase: 'phase-2',
+    implementationStatus: 'live',
+    capabilityRequirement: 'phase-1-local',
+    shortDescription:
+      'Interactive 4x4 magic square generator & number prediction reveal where rows, columns, and diagonals sum to your target.',
+    performerInstructions: [
+      'Choose a target sum (22–999) or tap a quick preset in Performer Mode.',
+      'Select 4×4 Matrix or Prediction Card presentation, then tap Go Live.',
+      'In Spectator Mode, tap any cell or group chip to highlight rows, columns, diagonals, corners, or center.',
+    ],
+    iconName: 'hash',
+    configSchema: [
+      {
+        key: 'defaultSum',
+        label: 'Default Target Sum',
+        type: 'number',
+        min: 22,
+        max: 999,
+      },
+      {
+        key: 'gridStyle',
+        label: 'Presentation Style',
+        type: 'select',
+        options: [
+          { label: 'Minimalist Slate', value: 'slate' },
+          { label: 'Chalkboard Contrast', value: 'chalk' },
+        ],
+      },
+      {
+        key: 'revealMethod',
+        label: 'Reveal Method',
+        type: 'select',
+        options: [
+          { label: '4×4 Magic Square', value: 'magic-square' },
+          { label: 'Prediction Card', value: 'number-reveal' },
+        ],
+      },
+      {
+        key: 'allowZeroes',
+        label: 'Allow Zero Cells',
+        type: 'toggle',
+      },
+    ],
+    defaultConfig: {
+      defaultSum: 54,
+      gridStyle: 'slate',
+      revealMethod: 'magic-square',
+      allowZeroes: false,
+    },
+    tags: ['number', 'magic square', 'matrix', 'force', 'module-06'],
+  },
+  {
+    id: 'lexicon-force',
+    moduleNumber: '07',
+    name: 'Lexicon Force',
+    category: 'word-forces',
+    classification: 'local',
+    targetPhase: 'phase-2',
+    implementationStatus: 'live',
+    capabilityRequirement: 'phase-1-local',
+    shortDescription:
+      'Curated word-bank and book-test force system with deterministic category routing and memory-free cues.',
+    performerInstructions: [
+      'Select your active word bank theme and target force word for rehearsal.',
+      'Combine with Phantom Notes or Dual-Screen Oracle in a multi-phase routine.',
+      'Live spectator scroll-and-stop engine arrives in Phase 2.',
+    ],
+    iconName: 'text',
+    configSchema: [
+      {
+        key: 'lexiconBank',
+        label: 'Word Bank Theme',
+        type: 'select',
+        options: [
+          { label: 'World Cities (32)', value: 'cities' },
+          { label: 'Classic Novels (24)', value: 'novels' },
+          { label: 'Everyday Objects (40)', value: 'objects' },
+        ],
+      },
+      {
+        key: 'forceWord',
+        label: 'Force Word',
+        type: 'text',
+        maxLength: 40,
+      },
+    ],
+    defaultConfig: {
+      lexiconBank: 'cities',
+      forceWord: 'KYOTO',
+    },
+    tags: ['word', 'lexicon', 'book test', 'force', 'module-07'],
+  },
+  {
+    id: 'phantom-deck',
+    moduleNumber: '08',
+    name: 'Phantom Deck',
+    category: 'card-forces',
+    classification: 'local',
+    targetPhase: 'phase-2',
+    implementationStatus: 'live',
+    capabilityRequirement: 'phase-1-local',
+    shortDescription:
+      'Digital Mnemonica / Si Stebbins stack assistant with covert ACAAN position calculator and visual card reveal.',
+    performerInstructions: [
+      'Choose your preferred stack system and target reveal card below.',
+      'Verify stack offsets during pre-show preparation before stepping on stage.',
+      'Live swipe-to-reveal deck interface launches in Phase 2.',
+    ],
+    iconName: 'cards',
+    configSchema: [
+      {
+        key: 'stackSystem',
+        label: 'Deck Stack System',
+        type: 'select',
+        options: [
+          { label: 'Mnemonica', value: 'mnemonica' },
+          { label: 'Aronson', value: 'aronson' },
+          { label: 'Si Stebbins', value: 'si-stebbins' },
+        ],
+      },
+      {
+        key: 'targetCard',
+        label: 'Target Card',
+        type: 'text',
+        maxLength: 24,
+      },
+      {
+        key: 'showIndexHint',
+        label: 'Show Subtle Index Cue',
+        type: 'toggle',
+      },
+    ],
+    defaultConfig: {
+      stackSystem: 'mnemonica',
+      targetCard: 'Four of Clubs',
+      showIndexHint: true,
+    },
+    tags: ['cards', 'mnemonica', 'acaan', 'force', 'module-08'],
+  },
+  {
+    id: 'optical-impression',
+    moduleNumber: '09',
+    name: 'Optical Impression',
+    category: 'camera-effects',
+    classification: 'local',
+    targetPhase: 'phase-3',
+    implementationStatus: 'live',
+    capabilityRequirement: 'phase-1-local',
+    shortDescription:
+      'Controlled browser getUserMedia frame capture for delayed optical reveals with explicit permission prompts.',
+    performerInstructions: [
+      'Uses standard Safari camera permissions only when actively invoked in Phase 3.',
+      'Configure default lens preference and frame-hold delay in advance.',
+      'Camera capture pipeline is planned for Phase 3.',
+    ],
+    iconName: 'camera',
+    configSchema: [
+      {
+        key: 'preferredLens',
+        label: 'Preferred Camera Lens',
+        type: 'select',
+        options: [
+          { label: 'Rear Camera', value: 'environment' },
+          { label: 'Front Camera', value: 'user' },
+        ],
+      },
+      {
+        key: 'delaySeconds',
+        label: 'Reveal Hold Delay (sec)',
+        type: 'number',
+        min: 1,
+        max: 15,
+      },
+    ],
+    defaultConfig: {
+      preferredLens: 'environment',
+      delaySeconds: 3,
+    },
+    tags: ['camera', 'optical', 'media', 'reveal', 'module-09'],
+  },
+  {
+    id: 'dual-screen-oracle',
+    moduleNumber: '10',
+    name: 'Dual-Screen Oracle',
+    category: 'two-device-effects',
+    classification: 'connected',
+    targetPhase: 'phase-4',
+    implementationStatus: 'planned',
+    capabilityRequirement: 'second-device',
+    shortDescription:
+      'Performer Controller to Spectator Receiver synchronization for real-time thought pushes and silent peeks.',
+    performerInstructions: [
+      'Requires two paired devices connected through the Phase 4 Connection Centre relay.',
+      'Pre-configure receiver dimming and standby message preferences now.',
+      'Live QR pairing and real-time push transport activate in Phase 4.',
+    ],
+    iconName: 'link',
+    configSchema: [
+      {
+        key: 'standbyMessage',
+        label: 'Receiver Standby Prompt',
+        type: 'text',
+        maxLength: 64,
+      },
+      {
+        key: 'autoBlackoutAfterReveal',
+        label: 'Dim Receiver After Reveal',
+        type: 'toggle',
+      },
+    ],
+    defaultConfig: {
+      standbyMessage: 'Focus on your thought...',
+      autoBlackoutAfterReveal: true,
+    },
+    tags: ['two-device', 'receiver', 'oracle', 'connected', 'module-10'],
+  },
+  {
+    id: 'lock-state-mimic',
+    moduleNumber: '11',
+    name: 'Lock-State Mimic',
+    category: 'phone-illusions',
+    classification: 'local',
+    targetPhase: 'phase-3',
+    implementationStatus: 'live',
+    capabilityRequirement: 'phase-1-local',
+    shortDescription:
+      'Fullscreen PWA canvas mimicking a minimalist lock-screen notification card strictly within the app viewport.',
+    performerInstructions: [
+      'Operates solely inside the installed PWA full-screen canvas—never replaces iOS Lock Screen.',
+      'Set your staged notification sender and reveal line in Config.',
+      'Interactive full-bleed canvas ships in Phase 3.',
+    ],
+    iconName: 'phone',
+    configSchema: [
+      {
+        key: 'senderLabel',
+        label: 'Notification Sender Title',
+        type: 'text',
+        maxLength: 40,
+      },
+      {
+        key: 'bannerBody',
+        label: 'Notification Message',
+        type: 'text',
+        maxLength: 100,
+      },
+    ],
+    defaultConfig: {
+      senderLabel: 'Calendar Reminder',
+      bannerBody: 'Prediction: Queen of Hearts',
+    },
+    tags: ['phone', 'lock screen', 'viewport', 'notification'],
+  },
+  {
+    id: 'thumb-pad-peek',
+    moduleNumber: '12',
+    name: 'Thumb-Pad Peek',
+    category: 'information-peeks',
+    classification: 'local',
+    targetPhase: 'phase-3',
+    implementationStatus: 'planned',
+    capabilityRequirement: 'phase-1-local',
+    shortDescription:
+      'High-contrast dark-canvas sketch pad that retains spectator drawings for a discreet delayed performer peek.',
+    performerInstructions: [
+      'Spectator draws on a clean blackout canvas; clearing the canvas preserves a tiny corner peek thumbnail.',
+      'Adjust stroke weight and peek retention timeout below.',
+      'Touch-canvas peek engine activates in Phase 3.',
+    ],
+    iconName: 'eye',
+    configSchema: [
+      {
+        key: 'strokeWidth',
+        label: 'Ink Stroke Width (px)',
+        type: 'number',
+        min: 2,
+        max: 12,
+      },
+      {
+        key: 'autoHideSeconds',
+        label: 'Auto-Clear Peek Overlay (sec)',
+        type: 'number',
+        min: 2,
+        max: 30,
+      },
+    ],
+    defaultConfig: {
+      strokeWidth: 4,
+      autoHideSeconds: 6,
+    },
+    tags: ['peek', 'drawing', 'impression', 'sketch'],
+  },
+  {
+    id: 'silent-cue-remote',
+    moduleNumber: '13',
+    name: 'Silent Cue Remote',
+    category: 'remote-controls',
+    classification: 'connected',
+    targetPhase: 'phase-5',
+    implementationStatus: 'planned',
+    capabilityRequirement: 'native-ios',
+    shortDescription:
+      'External BLE clicker and Apple Watch companion trigger adapter requiring a native iOS wrapper.',
+    performerInstructions: [
+      'iOS Safari does not expose Web Bluetooth (navigator.bluetooth) or WatchConnectivity.',
+      'This slot reserves configuration for a Phase 5 native Swift/Capacitor bridge.',
+      'Use local touch/timer triggers for Safari-only performances.',
+    ],
+    iconName: 'remote',
+    configSchema: [
+      {
+        key: 'triggerAction',
+        label: 'Mapped Remote Action',
+        type: 'select',
+        options: [
+          { label: 'Advance Routine Step', value: 'next-step' },
+          { label: 'Arm Force Reveal', value: 'arm-reveal' },
+          { label: 'Blackout Receiver', value: 'blackout' },
+        ],
+      },
+    ],
+    defaultConfig: {
+      triggerAction: 'next-step',
+    },
+    tags: ['remote', 'ble', 'watch', 'native-ios', 'connected'],
+  },
+  {
+    id: 'show-flow-sequencer',
+    moduleNumber: '14',
+    name: 'Show Flow Sequencer',
+    category: 'custom-routines',
+    classification: 'local',
+    targetPhase: 'phase-5',
+    implementationStatus: 'planned',
+    capabilityRequirement: 'phase-1-local',
+    shortDescription:
+      'Automated multi-module routine runner linking transitions between Phase 2–4 effect engines.',
+    performerInstructions: [
+      'In Phase 1, build and rehearse your set order inside the Routines tab.',
+      'Phase 5 adds automated cross-module state handoff during live shows.',
+    ],
+    iconName: 'layers',
+    configSchema: [
+      {
+        key: 'transitionCountdownSec',
+        label: 'Auto-Advance Delay (sec)',
+        type: 'number',
+        min: 0,
+        max: 30,
+      },
+      {
+        key: 'confirmBetweenActs',
+        label: 'Require Performer Tap Between Effects',
+        type: 'toggle',
+      },
+    ],
+    defaultConfig: {
+      transitionCountdownSec: 3,
+      confirmBetweenActs: true,
+    },
+    tags: ['routines', 'sequencer', 'transitions', 'setlist'],
+  },
+  {
+    id: 'stage-cue-rehearsal-timer',
+    moduleNumber: '15',
+    name: 'Stage Cue & Rehearsal Timer',
+    category: 'utility-tools',
+    classification: 'local',
+    targetPhase: 'phase-1',
+    implementationStatus: 'phase-1-utility',
+    capabilityRequirement: 'phase-1-local',
+    shortDescription:
+      'Working Phase 1 low-light countdown & rehearsal timer with subtle visual pace alerts for live set timing.',
+    performerInstructions: [
+      'Active in Phase 1: tap Launch Prep View below to run the live rehearsal & stage timer.',
+      'Set your target act duration and warning threshold in Config before starting.',
+      'Designed for low-light backstage and pocket-glance readability.',
+    ],
+    iconName: 'wrench',
+    configSchema: [
+      {
+        key: 'targetMinutes',
+        label: 'Target Set Duration (min)',
+        type: 'number',
+        min: 1,
+        max: 120,
+      },
+      {
+        key: 'warningSecondsRemaining',
+        label: 'Amber Warning Threshold (sec)',
+        type: 'number',
+        min: 10,
+        max: 300,
+      },
+      {
+        key: 'countDirection',
+        label: 'Timer Mode',
+        type: 'select',
+        options: [
+          { label: 'Countdown to Zero', value: 'countdown' },
+          { label: 'Countup Elapsed', value: 'countup' },
+        ],
+      },
+    ],
+    defaultConfig: {
+      targetMinutes: 5,
+      warningSecondsRemaining: 60,
+      countDirection: 'countdown',
+    },
+    tags: ['utility', 'timer', 'rehearsal', 'stage', 'phase-1'],
+  },
+  {
+    id: 'live-envelope-link',
+    moduleNumber: '16',
+    name: 'Live Envelope Link',
+    category: 'prediction-effects',
+    classification: 'connected',
+    targetPhase: 'phase-4',
+    implementationStatus: 'planned',
+    capabilityRequirement: 'backend',
+    shortDescription:
+      'Cloud-hosted spectator prediction URL allowing an audience member to open a pre-sealed link on their own phone.',
+    performerInstructions: [
+      'Requires a Phase 4 backend relay (Supabase Realtime or WebSocket service) to host live room URLs.',
+      'Configure your envelope header and reveal delay preference ahead of Phase 4.',
+    ],
+    iconName: 'sparkles',
+    configSchema: [
+      {
+        key: 'pageTitle',
+        label: 'Spectator Page Title',
+        type: 'text',
+        maxLength: 60,
+      },
+      {
+        key: 'revealDelaySec',
+        label: 'Post-Open Reveal Delay (sec)',
+        type: 'number',
+        min: 0,
+        max: 20,
+      },
+    ],
+    defaultConfig: {
+      pageTitle: 'Sealed Verification',
+      revealDelaySec: 2,
+    },
+    tags: ['prediction', 'backend', 'url', 'connected', 'envelope'],
+  },
+];
+
+export const EFFECT_MODULES: readonly EffectModule[] = EFFECT_DEFINITIONS.map(
+  (definition) => ({
+    definition,
+  }),
+);
